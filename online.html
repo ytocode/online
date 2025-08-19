@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TrendyTees - Premium T-Shirts</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            color: white;
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .tagline {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 1.2rem;
+            font-weight: 300;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .product-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.2);
+        }
+
+        .product-image {
+            width: 200px;
+            height: 200px;
+            background: linear-gradient(45deg, #f0f0f0, #e0e0e0);
+            border-radius: 15px;
+            margin: 0 auto 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            border: 3px solid #ddd;
+            transition: all 0.3s ease;
+        }
+
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+        }
+
+        .size-options {
+            margin-bottom: 20px;
+        }
+
+        .size-options label {
+            font-weight: 600;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .size-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .size-btn {
+            padding: 8px 15px;
+            border: 2px solid #3498db;
+            background: white;
+            color: #3498db;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .size-btn:hover,
+        .size-btn.selected {
+            background: #3498db;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .add-to-cart {
+            background: linear-gradient(45deg, #2ecc71, #27ae60);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .add-to-cart:hover {
+            background: linear-gradient(45deg, #27ae60, #2ecc71);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(46, 204, 113, 0.3);
+        }
+
+        .cart-section {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-total {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            text-align: right;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #3498db;
+        }
+
+        .checkout-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 10px rgba(52, 152, 219, 0.2);
+        }
+
+        .place-order {
+            background: linear-gradient(45deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .place-order:hover {
+            background: linear-gradient(45deg, #c0392b, #e74c3c);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(231, 76, 60, 0.3);
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            padding: 40px;
+        }
+
+        .remove-item {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .remove-item:hover {
+            background: #c0392b;
+            transform: scale(1.1);
+        }
+
+        .section-title {
+            font-size: 2rem;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .payment-info {
+            background: rgba(255, 235, 59, 0.1);
+            border: 2px solid #fdd835;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .payment-info h3 {
+            color: #f57f17;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 10px;
+            }
+            
+            .size-buttons {
+                justify-content: center;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛍️ TrendyTees</h1>
+            <p class="tagline">Premium Quality T-Shirts | Cash on Delivery Available</p>
+        </header>
+
+        <div class="products-grid">
+            <div class="product-card" data-product-id="1">
+                <div class="product-image">👕</div>
+                <h3 class="product-name">Classic Cotton Black Tee</h3>
+                <div class="product-price">₹500</div>
+                <p class="product-description">Premium 100% cotton black t-shirt with comfortable fit. Perfect for casual wear.</p>
+                <div class="size-options">
+                    <label>Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" onclick="selectSize(this, 1)">S</button>
+                        <button class="size-btn" onclick="selectSize(this, 1)">M</button>
+                        <button class="size-btn" onclick="selectSize(this, 1)">L</button>
+                        <button class="size-btn" onclick="selectSize(this, 1)">XL</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart(1, 'Classic Cotton Black Tee', 500)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-product-id="2">
+                <div class="product-image">🎨</div>
+                <h3 class="product-name">Artistic Print Blue Tee</h3>
+                <div class="product-price">₹500</div>
+                <p class="product-description">Trendy blue t-shirt with unique artistic print. Stand out with style!</p>
+                <div class="size-options">
+                    <label>Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" onclick="selectSize(this, 2)">S</button>
+                        <button class="size-btn" onclick="selectSize(this, 2)">M</button>
+                        <button class="size-btn" onclick="selectSize(this, 2)">L</button>
+                        <button class="size-btn" onclick="selectSize(this, 2)">XL</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart(2, 'Artistic Print Blue Tee', 500)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-product-id="3">
+                <div class="product-image">⚡</div>
+                <h3 class="product-name">Lightning Sports Tee</h3>
+                <div class="product-price">₹500</div>
+                <p class="product-description">High-performance sports t-shirt with moisture-wicking technology. Perfect for workouts.</p>
+                <div class="size-options">
+                    <label>Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" onclick="selectSize(this, 3)">S</button>
+                        <button class="size-btn" onclick="selectSize(this, 3)">M</button>
+                        <button class="size-btn" onclick="selectSize(this, 3)">L</button>
+                        <button class="size-btn" onclick="selectSize(this, 3)">XL</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart(3, 'Lightning Sports Tee', 500)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-product-id="4">
+                <div class="product-image">🌿</div>
+                <h3 class="product-name">Organic Green Tee</h3>
+                <div class="product-price">₹500</div>
+                <p class="product-description">Eco-friendly organic cotton t-shirt in fresh green. Sustainable fashion choice.</p>
+                <div class="size-options">
+                    <label>Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" onclick="selectSize(this, 4)">S</button>
+                        <button class="size-btn" onclick="selectSize(this, 4)">M</button>
+                        <button class="size-btn" onclick="selectSize(this, 4)">L</button>
+                        <button class="size-btn" onclick="selectSize(this, 4)">XL</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart(4, 'Organic Green Tee', 500)">Add to Cart</button>
+            </div>
+
+            <div class="product-card" data-product-id="5">
+                <div class="product-image">🔥</div>
+                <h3 class="product-name">Fire Red Premium Tee</h3>
+                <div class="product-price">₹500</div>
+                <p class="product-description">Bold red premium t-shirt with superior quality fabric. Make a statement!</p>
+                <div class="size-options">
+                    <label>Size:</label>
+                    <div class="size-buttons">
+                        <button class="size-btn" onclick="selectSize(this, 5)">S</button>
+                        <button class="size-btn" onclick="selectSize(this, 5)">M</button>
+                        <button class="size-btn" onclick="selectSize(this, 5)">L</button>
+                        <button class="size-btn" onclick="selectSize(this, 5)">XL</button>
+                    </div>
+                </div>
+                <button class="add-to-cart" onclick="addToCart(5, 'Fire Red Premium Tee', 500)">Add to Cart</button>
+            </div>
+        </div>
+
+        <div class="cart-section">
+            <h2 class="section-title">🛒 Your Cart</h2>
+            <div id="cart-items">
+                <div class="empty-cart">Your cart is empty. Add some awesome t-shirts!</div>
+            </div>
+            <div id="cart-total" class="cart-total hidden">Total: ₹0</div>
+        </div>
+
+        <div class="checkout-form hidden" id="checkout-form">
+            <h2 class="section-title">📦 Checkout</h2>
+            
+            <div class="payment-info">
+                <h3>💰 Payment Method</h3>
+                <p><strong>Cash on Delivery (COD)</strong> - Pay when your order arrives at your doorstep!</p>
+            </div>
+
+            <form id="order-form">
+                <div class="form-group">
+                    <label for="name">Full Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address *</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">Complete Address *</label>
+                    <textarea id="address" name="address" rows="4" placeholder="House/Flat No, Building, Street, Area, City, State, PIN Code" required></textarea>
+                </div>
+
+                <button type="submit" class="place-order">Place Order (COD)</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        let cart = [];
+        let selectedSizes = {};
+
+        function selectSize(button, productId) {
+            // Remove selection from all size buttons for this product
+            const productCard = button.closest('.product-card');
+            const sizeButtons = productCard.querySelectorAll('.size-btn');
+            sizeButtons.forEach(btn => btn.classList.remove('selected'));
+            
+            // Add selection to clicked button
+            button.classList.add('selected');
+            selectedSizes[productId] = button.textContent;
+        }
+
+        function addToCart(id, name, price) {
+            const size = selectedSizes[id];
+            if (!size) {
+                alert('Please select a size first!');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.id === id && item.size === size);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: id,
+                    name: name,
+                    price: price,
+                    size: size,
+                    quantity: 1
+                });
+            }
+
+            updateCartDisplay();
+            
+            // Show success feedback
+            const button = event.target;
+            const originalText = button.textContent;
+            button.textContent = 'Added! ✓';
+            button.style.background = 'linear-gradient(45deg, #27ae60, #2ecc71)';
+            
+            setTimeout(() => {
+                button.textContent = originalText;
+                button.style.background = 'linear-gradient(45deg, #2ecc71, #27ae60)';
+            }, 1000);
+        }
+
+        function removeFromCart(id, size) {
+            cart = cart.filter(item => !(item.id === id && item.size === size));
+            updateCartDisplay();
+        }
+
+        function updateCartDisplay() {
+            const cartItemsContainer = document.getElementById('cart-items');
+            const cartTotalElement = document.getElementById('cart-total');
+            const checkoutForm = document.getElementById('checkout-form');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '<div class="empty-cart">Your cart is empty. Add some awesome t-shirts!</div>';
+                cartTotalElement.classList.add('hidden');
+                checkoutForm.classList.add('hidden');
+                return;
+            }
+
+            let cartHTML = '';
+            let total = 0;
+
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                
+                cartHTML += `
+                    <div class="cart-item">
+                        <div>
+                            <strong>${item.name}</strong> (Size: ${item.size})<br>
+                            <small>₹${item.price} × ${item.quantity} = ₹${itemTotal}</small>
+                        </div>
+                        <button class="remove-item" onclick="removeFromCart(${item.id}, '${item.size}')">Remove</button>
+                    </div>
+                `;
+            });
+
+            cartItemsContainer.innerHTML = cartHTML;
+            cartTotalElement.innerHTML = `Total: ₹${total}`;
+            cartTotalElement.classList.remove('hidden');
+            checkoutForm.classList.remove('hidden');
+        }
+
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (cart.length === 0) {
+                alert('Your cart is empty!');
+                return;
+            }
+
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const email = formData.get('email');
+            const phone = formData.get('phone');
+            const address = formData.get('address');
+
+            // Create order summary
+            let orderSummary = `🛍️ *New Order from TrendyTees*\n\n`;
+            orderSummary += `👤 *Customer Details:*\n`;
+            orderSummary += `Name: ${name}\n`;
+            orderSummary += `Email: ${email}\n`;
+            orderSummary += `Phone: ${phone}\n`;
+            orderSummary += `Address: ${address}\n\n`;
+            
+            orderSummary += `🛒 *Order Items:*\n`;
+            let total = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                orderSummary += `• ${item.name} (Size: ${item.size}) - Qty: ${item.quantity} - ₹${itemTotal}\n`;
+            });
+            
+            orderSummary += `\n💰 *Total Amount: ₹${total}*\n`;
+            orderSummary += `💳 *Payment: Cash on Delivery (COD)*\n\n`;
+            orderSummary += `📦 Please process this order. Thank you!`;
+
+            // Replace with your actual WhatsApp number (include country code without + sign)
+            const whatsappNumber = '919322236492'; // Replace with your number
+            const whatsappURL = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(orderSummary)}`;
+            
+            // Open WhatsApp
+            window.open(whatsappURL, '_blank');
+            
+            // Show confirmation
+            alert('Order details have been sent to WhatsApp! Please send the message to complete your order.');
+            
+            // Clear cart
+            cart = [];
+            selectedSizes = {};
+            updateCartDisplay();
+            this.reset();
+        });
+    </script>
+</body>
+</html>
